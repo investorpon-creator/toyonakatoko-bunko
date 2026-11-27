@@ -477,6 +477,8 @@ def check_events(rep, cfg, externals, has_node):
             except ValueError:
                 rep.error("events.js", line, f"{label}の d（日付）がありえない日付です: {d}")
         for key, name in (("t", "t（題）"), ("url", "url（申込先）")):
+            if key == "url" and ev.get("cancel"):
+                continue  # 休講の回（cancel に理由）は申込先が無くてよい
             v = ev.get(key)
             if not isinstance(v, str) or not v.strip():
                 rep.error("events.js", line, f"{label}（{d}）に {name} がありません")

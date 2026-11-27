@@ -55,6 +55,7 @@ window.nakatokoFmtDate = function(iso, withYear){
 /* 「日程とお申し込み」の表 ── 日付ごとに会場と、受けたいものごとの申込ボタンを並べる。休講の回は理由を添えて残す。
    使い方：<div class="nk-sched" data-venue="all|okazaki|ise"></div> を置き、このファイルを読むだけ。 */
 (function(){
+  if(typeof document==="undefined") return;  // 頁の外（GitHub のサイト点検が予定だけを読むとき）は表を描かない
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
   var css = ".nk-sched{margin:0;text-align:left;line-height:1.6;letter-spacing:.02em}"+
     ".nk-sched .nk-row{border-top:1px solid rgba(128,128,128,.35);padding:.9rem 0}"+
