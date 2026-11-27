@@ -134,14 +134,13 @@
     <div class="kicker">中常日記</div>
     <nav class="crumb"><a href="/">中常塾</a> ／ 中常日記</nav>
     <h1>中常日記</h1>
-    <p class="lead">塾主が、日々の言葉と、講義・お稽古・奉納の記録を綴ります。</p>
   </div>
 </div>
 
 <div class="wrap">
 <article>
   <div class="filters" id="filters"></div>
-  <div class="posts" id="posts"><p class="empty">記事を読み込んでいます…</p></div>
+  <div class="posts" id="posts"></div>
   <h2>これまでの記録</h2>
   <a class="post" href="/blog/kiroku/"><span class="pd">2011年から</span><span class="pt">Facebook と三つのブログに綴ってきたこと</span><span class="px">國靈ブログ・みはしらブログ・山田白魁塾ブログ、そして Facebook の投稿を、投稿した日付と時刻のまま、月ごとに並べています。</span></a>
   <div class="cta">
@@ -187,7 +186,7 @@
     var list=all.filter(function(p){return !cur||p.tag===cur;});
     document.getElementById("posts").innerHTML=list.length?list.map(function(p){
       return '<a class="post" href="'+esc(p.url)+'"><span class="pd">'+ja(p.d)+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+'</span><span class="pt">'+esc(p.t)+'</span>'+(p.ex?'<span class="px">'+esc(p.ex)+'</span>':'')+'</a>';
-    }).join(""):'<p class="empty">はじめの記事を、ただいま綴っています。</p>';
+    }).join(""):'';
   }
   render();
 })();
