@@ -333,6 +333,7 @@
       <a href="https://nakatokojuku.jp/jikoshoukai/">塾主より</a>
       <a href="https://nakatokojuku.jp/taiken/">講義・お稽古</a>
       <a href="https://nakatokojuku.jp/bunko/">豐中常文庫</a>
+      <a href="https://nakatokojuku.jp/blog/">中常日記</a>
     </nav>
   </div>
 </div>
@@ -623,6 +624,7 @@
 <script src="/events.js"></script>
 <script src="/tayori.js"></script>
 <script src="/bunko/kaidan/kaidan.js"></script>
+<script src="/blog/blog.js"></script>
 <script>
 (function(){
   // 七十二候・一節データ（原本は /kotoba.js。ここは読み込み失敗時の控え。cto/scripts/site_lint.py が同期を検査）
@@ -795,6 +797,7 @@
     const todayISO = y+"-"+("0"+m).slice(-2)+"-"+("0"+d).slice(-2);
     let list = (window.NAKATOKO_TAYORI || TAYORI).slice();
     (window.NAKATOKO_KAIDAN || []).forEach(k=>{ if(!k.d) return; const tt=k.t.split("──")[0].trim(); const lab=/^「/.test(tt)?tt:"「"+tt+"」"; list.push({d:k.d, t:"一節ずつの階段に"+lab+"を加えました", url:k.url}); });
+    (window.NAKATOKO_BLOG || []).forEach(b=>{ if(!b.d||b.draft) return; list.push({d:b.d, t:"中常日記「"+b.t+"」", url:b.url}); });
     list = list.filter(t=>t.d<=todayISO).sort((a,b)=>a.d<b.d?1:(a.d>b.d?-1:0));
     let html="";
     for(let j=0;j<list.length&&j<4;j++){

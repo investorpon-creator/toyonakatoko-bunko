@@ -252,7 +252,8 @@ def index_kaidan():
 def main():
     entries = []
     pages = sorted(p for p in ROOT.rglob("*.html")
-                   if ".git" not in p.parts and p.relative_to(ROOT).as_posix() not in EXCLUDE)
+                   if ".git" not in p.parts and p.relative_to(ROOT).as_posix() not in EXCLUDE
+                   and not p.relative_to(ROOT).as_posix().startswith("blog/kiroku/"))  # 中常日記「これまでの記録」は数千件＝索引が重くなるので外す（2026-11-27）
     for p in pages:
         entries.extend(index_html(p))
     entries.extend(index_kaidan())
