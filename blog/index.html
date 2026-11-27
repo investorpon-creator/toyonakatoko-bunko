@@ -69,6 +69,23 @@
   .post .pd .tag{margin-left:.7rem;color:var(--gold);}
   .post .pt{display:block;font-size:1.08rem;letter-spacing:.06em;color:var(--vermilion-deep);font-weight:600;margin-bottom:.3rem;line-height:1.6;}
   .post .px{display:block;font-size:.84rem;line-height:1.85;color:var(--ink-soft);}
+  /* 記事を並べる体裁（2026-11-28 塾主「トップにそのまま記事が出るように」） */
+  .entry{padding:1.8rem 0 1.6rem;border-bottom:1px solid var(--line);}
+  .entry:first-child{padding-top:.4rem;}
+  .entry .ed{font-size:.74rem;letter-spacing:.14em;color:var(--muted);margin-bottom:.35rem;}
+  .entry .ed .src{margin-left:.8rem;color:var(--gold);}
+  .entry .ed .tag{margin-left:.8rem;padding:.02rem .6rem;border:1px solid var(--gold-soft);border-radius:999px;font-size:.68rem;color:var(--gold);}
+  .entry h3{font-size:clamp(1.12rem,2.4vw,1.3rem);letter-spacing:.06em;font-weight:600;line-height:1.6;margin:0 0 .8rem;}
+  .entry h3 a{color:var(--vermilion-deep);text-decoration:none;}
+  .entry h3 a:hover{color:var(--vermilion);}
+  .entry .ex{font-size:.98rem;line-height:2.05;letter-spacing:.04em;color:var(--ink);white-space:pre-line;margin:0 0 .9rem;}
+  .entry .eph{display:block;margin:0 0 .9rem;}
+  .entry .eph img{display:block;max-width:100%;max-height:420px;height:auto;border:1px solid var(--line);}
+  .entry .more{font-size:.82rem;letter-spacing:.12em;color:var(--gold);text-decoration:none;}
+  .entry .more:hover{color:var(--vermilion);}
+  .entry .vid{font-size:.74rem;color:var(--muted);margin-left:.8rem;}
+  .loadmore{display:block;margin:2rem auto 0;font-family:inherit;font-size:.9rem;letter-spacing:.14em;padding:.75rem 2.4rem;background:transparent;border:1px solid var(--vermilion);color:var(--vermilion-deep);border-radius:4px;cursor:pointer;}
+  .loadmore:hover{background:var(--vermilion);color:#f7efe2;}
   .empty{font-size:.92rem;color:var(--muted);letter-spacing:.06em;padding:1.4rem 0;}
   .lead{font-size:clamp(.96rem,1.4vw,1.08rem);letter-spacing:.08em;line-height:2.2;color:var(--ink-soft);margin:1.6rem 0 2.4rem;text-wrap:pretty;}
   h2{font-size:clamp(1.15rem,2.2vw,1.4rem);letter-spacing:.1em;font-weight:600;color:var(--vermilion-deep);margin:2.6rem 0 1rem;padding-left:.8rem;border-left:4px solid var(--gold);}
@@ -138,7 +155,8 @@
 <div class="wrap">
 <article>
   <div class="filters" id="filters"></div>
-  <div class="posts" id="posts"></div>
+  <div id="posts"></div>
+  <button class="loadmore" id="more" hidden>もっと読む</button>
   <h2>これまでの記録</h2>
   <a class="post" href="/blog/kiroku/"><span class="pd">2011年から</span><span class="pt">Facebook と三つのブログに綴ってきたこと</span><span class="px">國靈ブログ・みはしらブログ・山田白魁塾ブログ、そして Facebook の投稿を、投稿した日付と時刻のまま、月ごとに並べています。</span></a>
   <div class="cta">
@@ -168,24 +186,48 @@
 
 <script src="/blog/blog.js"></script>
 <script>
+/* トップに記事をそのまま並べる：中常日記の記事（blog.js）と、これまでの記録（kiroku/feed/N.json・新しい順に20件ずつ）を日付順に混ぜる */
 (function(){
   var d=new Date(), today=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
-  var all=(window.NAKATOKO_BLOG||[]).filter(function(p){return !p.draft&&p.d&&p.d<=today;})
+  var blog=(window.NAKATOKO_BLOG||[]).filter(function(p){return !p.draft&&p.d&&p.d<=today;})
     .sort(function(a,b){return a.d<b.d?1:(a.d>b.d?-1:0);});
   var esc=function(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
-  var tags=[]; all.forEach(function(p){if(p.tag&&tags.indexOf(p.tag)<0)tags.push(p.tag);});
+  var W="日月火水木金土";
+  function when(iso){var a=iso.slice(0,10).split("-"),dt=new Date(+a[0],+a[1]-1,+a[2]);
+    var s=(+a[0])+"年"+(+a[1])+"月"+(+a[2])+"日（"+W[dt.getDay()]+"）";
+    if(iso.length>10) s+=" "+(+iso.slice(11,13))+":"+iso.slice(14,16);return s;}
+  function entry(p){
+    return '<div class="entry"><p class="ed">'+when(p.d)+(p.src?'<span class="src">'+esc(p.src)+'</span>':'')+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+'</p>'+
+      (p.t?'<h3><a href="'+esc(p.url)+'">'+esc(p.t)+'</a></h3>':'')+
+      (p.ph?'<a class="eph" href="'+esc(p.url)+'"><img src="'+esc(p.ph)+'" alt="" loading="lazy"></a>':'')+
+      (p.ex?'<p class="ex">'+esc(p.ex)+'</p>':'')+
+      '<a class="more" href="'+esc(p.url)+'">続きを読む ▸</a>'+(p.v?'<span class="vid">動画あり</span>':'')+'</div>';
+  }
+  var box=document.getElementById("posts"), btn=document.getElementById("more");
+  var tags=[]; blog.forEach(function(p){if(p.tag&&tags.indexOf(p.tag)<0)tags.push(p.tag);});
   var cur=""; try{cur=decodeURIComponent((location.hash||"").slice(1));}catch(e){}
   if(tags.indexOf(cur)<0) cur="";
-  function ja(iso){var a=iso.split("-");return (+a[0])+"年"+(+a[1])+"月"+(+a[2])+"日";}
+  var bi=0, page=0, pages=null, busy=false;
+  function flushBlog(until){var h="";while(bi<blog.length&&(until==null||blog[bi].d>=until.slice(0,10))){h+=entry(blog[bi]);bi++;}return h;}
+  function next(){
+    if(busy) return; busy=true; btn.disabled=true;
+    if(pages!==null&&page>=pages){box.insertAdjacentHTML("beforeend",flushBlog(null));btn.hidden=true;busy=false;return;}
+    fetch("/blog/kiroku/feed/"+(page+1)+".json").then(function(r){return r.json();}).then(function(list){
+      page++; var h=""; list.forEach(function(it){h+=flushBlog(it.d)+entry(it);});
+      box.insertAdjacentHTML("beforeend",h);
+      btn.hidden=page>=pages&&bi>=blog.length; btn.disabled=false; busy=false;
+    }).catch(function(){box.insertAdjacentHTML("beforeend",flushBlog(null));btn.hidden=true;busy=false;});
+  }
   function render(){
     var f=document.getElementById("filters");
     f.innerHTML=tags.length>1?['<button data-t="">すべて</button>'].concat(tags.map(function(t){return '<button data-t="'+esc(t)+'">'+esc(t)+'</button>';})).join(""):"";
     [].forEach.call(f.querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-t")===cur);b.onclick=function(){cur=b.getAttribute("data-t");history.replaceState(null,"",cur?"#"+encodeURIComponent(cur):location.pathname);render();};});
-    var list=all.filter(function(p){return !cur||p.tag===cur;});
-    document.getElementById("posts").innerHTML=list.length?list.map(function(p){
-      return '<a class="post" href="'+esc(p.url)+'"><span class="pd">'+ja(p.d)+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+'</span><span class="pt">'+esc(p.t)+'</span>'+(p.ex?'<span class="px">'+esc(p.ex)+'</span>':'')+'</a>';
-    }).join(""):'';
+    box.innerHTML=""; bi=0; page=0; btn.hidden=true;
+    if(cur){box.innerHTML=blog.filter(function(p){return p.tag===cur;}).map(entry).join("");return;}
+    fetch("/blog/kiroku/feed/info.json").then(function(r){return r.json();}).then(function(i){pages=i.pages;next();})
+      .catch(function(){box.innerHTML=blog.map(entry).join("");});
   }
+  btn.onclick=next;
   render();
 })();
 </script>
