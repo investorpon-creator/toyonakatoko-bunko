@@ -27,7 +27,7 @@ window.NAKATOKO_EVENTS = [
   {d:"2026-12-01", t:"講義お稽古（伊勢）", url:ISE_URL, v:ISE_V, addr:ISE_ADDR, apply:ISE_APPLY},
   {d:"2027-01-15", t:"講義お稽古（伊勢）", v:ISE_V, addr:ISE_ADDR, cancel:"お正月のため、1月の伊勢の回はお休みします"},
   {d:"2027-01-21", t:"講義お稽古", url:OKAZAKI_URL, apply:OKAZAKI_APPLY},
-  {d:"2027-02-01", t:"講義お稽古（伊勢）", url:ISE_URL, v:ISE_V, addr:ISE_ADDR, apply:ISE_APPLY},
+  {d:"2027-02-01", t:"講義お稽古（伊勢）", v:ISE_V, addr:ISE_ADDR, cancel:"2月の伊勢の回はお休みします"},
   {d:"2027-02-22", t:"講義お稽古", url:OKAZAKI_URL, apply:OKAZAKI_APPLY},
   {d:"2027-03-01", t:"講義お稽古（伊勢）", url:ISE_URL, v:ISE_V, addr:ISE_ADDR, apply:ISE_APPLY},
   {d:"2027-03-22", t:"講義お稽古", url:OKAZAKI_URL, apply:OKAZAKI_APPLY}
