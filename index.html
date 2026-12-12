@@ -100,6 +100,14 @@
       linear-gradient(270deg, rgba(18,12,8,.22) 0%, rgba(18,12,8,.12) 14%, rgba(18,12,8,.04) 26%, transparent 38%);}
   .hero-vtitle{position:absolute;top:clamp(2.2rem,6vw,4.2rem);right:calc(clamp(1.4rem,6vw,5rem) + .74em);z-index:3;writing-mode:vertical-rl;text-orientation:upright;font-family:'Zen Old Mincho',var(--serif);font-size:clamp(3.4rem,11vw,8rem);font-weight:900;letter-spacing:.04em;line-height:.98;color:#fabf14;text-shadow:0 2px 24px rgba(0,0,0,.55),0 0 1px rgba(0,0,0,.7);}
   .hero-vtitle .foilchar{text-shadow:none;background:linear-gradient(110deg,#b8861a 0%,#d6a632 20%,#e8c770 38%,#c4921f 54%,#dcb24c 70%,#a87914 86%,#d2a238 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 1px rgba(0,0,0,.9)) drop-shadow(0 2px 4px rgba(0,0,0,.7)) drop-shadow(0 4px 16px rgba(0,0,0,.45));}
+  .hero-vtitle .shochar{display:inline-block;position:relative;width:1.2em;height:2.62em;margin-bottom:.04em;}
+  .hero-vtitle .shochar .sho-ink{position:absolute;inset:0;background:url("/assets/daiji/nakatoko_sho_sumi.jpg") center/contain no-repeat;-webkit-mask:url("/assets/daiji/nakatoko_sho.png") center/contain no-repeat;mask:url("/assets/daiji/nakatoko_sho.png") center/contain no-repeat;}
+  .hero-vtitle .hero-paper{position:absolute;z-index:-1;top:-.21em;bottom:-.18em;left:-.11em;right:-.85em;background:#a59c8a url("/assets/daiji/kami.jpg") center/cover no-repeat;box-shadow:0 8px 28px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35);}
+  .hero-vtitle.on-paper{text-shadow:none;white-space:nowrap;font-size:clamp(3rem,9vw,6.6rem);right:calc(clamp(1.4rem,6vw,5rem) + .85em);}
+  .hero-vtitle.on-paper::before{display:none;}
+  .hero-vtitle.on-paper .inkchar,.hero-vtitle.on-paper .hero-vshijuku{color:#1d2026;-webkit-text-fill-color:#1d2026;-webkit-text-stroke:0;text-shadow:none;}
+  .hero-vtitle.on-paper .hero-vromaji{color:#5a4a2e;text-shadow:none;}
+  .hero-vtitle .shochar .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
   .hero-vtitle .inkchar{font-weight:700;color:#0b0907;-webkit-text-fill-color:#0b0907;-webkit-text-stroke:.04em #e8b52c;paint-order:stroke fill;text-shadow:0 3px 14px rgba(0,0,0,.6);}
   .hero-vtitle::before{content:"";position:absolute;left:-.76em;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(201,176,114,.7) 18%,rgba(201,176,114,.7) 82%,transparent);}
   .hero-vshijuku{position:absolute;right:-1.32em;top:0;writing-mode:vertical-rl;font-size:.56em;letter-spacing:.3em;color:#0b0907;-webkit-text-fill-color:#0b0907;-webkit-text-stroke:.07em #e8b52c;paint-order:stroke fill;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.6);white-space:nowrap;}
@@ -111,11 +119,6 @@
   .hero-stage .sub b{color:#fff;font-weight:600;}
 
   /* 下段：左に長い地の文、右に一段下げて申し出 */
-  .shijuku-intro{padding:clamp(2.8rem,6vw,5.2rem) 0 0;}
-  .shijuku-text{max-width:44em;padding-bottom:clamp(2.2rem,5vw,3.6rem);border-bottom:1px solid var(--line);}
-  .shijuku-text .hero-lead{text-indent:1em;}
-  .shijuku-text .em{font-size:1.15em;}
-  .shijuku-head{font-size:1.4em;}
   .hero-body{padding:clamp(2.8rem,6vw,5.2rem) 0 clamp(3rem,7vw,6rem);}
   .hero-body .wrap-wide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start;}
   .hero-lead{font-size:clamp(1rem,1.45vw,1.14rem);letter-spacing:.1em;line-height:1.53;color:var(--ink-soft);text-wrap:pretty;}
@@ -304,6 +307,7 @@
   @media (max-width:760px){
     .hero-stage{min-height:clamp(400px,62vh,560px);}
     .hero-vtitle{font-size:clamp(3rem,15vw,5.4rem);top:1.6rem;right:calc(1.4rem + .74em);}
+    .hero-vtitle.on-paper{font-size:clamp(2.1rem,9.6vw,3.6rem);right:calc(1rem + .85em);top:1.4rem;}
     .kyo-stage{gap:1rem;}
   }
   @media (max-width:640px){
@@ -343,26 +347,14 @@
     <div class="bg"></div>
     <div class="scrim"></div>
 
-    <div class="hero-vtitle">
-      <span class="hero-vshijuku">私塾</span><span class="hero-vromaji">なかとこじゅく</span>
-      <span class="foilchar">中常</span><span class="inkchar">塾</span>
+    <div class="hero-vtitle on-paper">
+      <span class="hero-paper" aria-hidden="true"></span><span class="hero-vshijuku">私塾</span><span class="hero-vromaji">なかとこじゅく</span>
+      <span class="shochar" role="img" aria-label="中常"><span class="sho-ink"></span><span class="sr">中常</span></span><span class="inkchar">塾</span>
     </div>
 
     <div class="wrap-wide">
       <div class="hero-overline">神宮を丑寅で守る、令和の岡崎</div>
       <div class="sub">なかとこじゅく　<b>塾主：松浦茂樹</b><br>令和八年五月二十五日 開塾</div>
-    </div>
-  </div>
-
-  <div class="shijuku-intro">
-    <div class="wrap-wide">
-      <div class="shijuku-text">
-      <p class="hero-lead"><span class="shijuku-head">私塾とは、</span>江戸時代に民間の有識者によって開かれた教育機関のことです。幕府や藩からの管理を受けず、塾主によって独自に営まれ、学問や文芸を門人に教授しました。</p>
-      <p class="hero-lead">寺子屋では、主に子供を対象として読み書きそろばんといったものを教えていましたが、私塾ではより高度な学問や文芸を教えていました。</p>
-      <p class="hero-lead">儒学を教える漢学塾が最も一般的で知られていますが、和学や蘭学、医学や神道など、また剣術や馬術などの武芸を教授するところもあったそうです。</p>
-      <p class="hero-lead">つまり、<span class="em">学ぶことは江戸時代の大人にとって、自分の人生を深く豊かにするものであり、言い換えると、『自分の人生を意味あるものにするためのもの』。その意味では最高の娯楽であった</span>とも言えます。</p>
-      <p class="hero-lead">そんな江戸時代の私塾に集う人々が感じていたそのままに、<span class="em">自分の人生の深さや豊かさ、そして自分の人生の意味深さを感じられる機会</span>を、この私塾 中常塾を通じて提供していきます。</p>
-      </div>
     </div>
   </div>
 
