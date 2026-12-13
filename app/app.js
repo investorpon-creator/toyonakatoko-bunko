@@ -108,16 +108,86 @@ const TAYORI = [{d:"2026-05-25",t:"中常塾を開塾しました"}];
   }
   $("topNext").textContent = up.length ? "次回 "+fmtD(up[0].d).replace(/^\d+年/,"") : "決まり次第掲載";
 
-  /* ── 画面の切り替え（#top #hitokoto #hitokoto/12 #tayori #tayori/0 #kaisai #menu #access #howto #privacy） ── */
-  const views = ["top","hitokoto","hitokotoDetail","tayori","tayoriDetail","kaisai","menu","access","howto","privacy"];
+  /* ── 中常日記：/blog/blog.js（日記の記事）と /blog/kiroku/feed/N.json（これまでの記録・新しい順に20件ずつ）を日付順に混ぜる。
+        記事はサイトの頁を読み、本文だけを取り出してアプリの中で見せる。 ── */
+  const W = "日月火水木金土";
+  const nkWhen = iso => { const a=iso.slice(0,10).split("-"), dt=new Date(+a[0],+a[1]-1,+a[2]);
+    return (+a[0])+"年"+(+a[1])+"月"+(+a[2])+"日（"+W[dt.getDay()]+"）"+(iso.length>10 ? " "+(+iso.slice(11,13))+":"+iso.slice(14,16) : ""); };
+  const nkBlog = (window.NAKATOKO_BLOG||[]).filter(p => !p.draft && p.d && p.d<=todayISO).sort((a,b)=> a.d<b.d?1:(a.d>b.d?-1:0));
+  const nk = {items:[], bi:0, page:0, pages:null, busy:false, started:false};
+  const nkHref = p => "#nikki"+p.url;
+  const nkTitle = p => p.t || (p.ex||"").replace(/\s+/g," ").slice(0,30) || nkWhen(p.d.slice(0,10)).replace(/（.）$/,"")+"の記録";
+  const nkRow = p => '<a class="row" href="'+esc(nkHref(p))+'"><span class="row-t">'+esc(nkTitle(p).length>40 ? nkTitle(p).slice(0,40)+"…" : nkTitle(p))+(p.ph?'<span class="nk-ph">写真</span>':'')+'</span><span class="row-d">'+esc(nkWhen(p.d))+(p.src?' ・ '+esc(p.src):'')+(p.tag?' ・ '+esc(p.tag):'')+'</span></a>';
+  function nkFlush(until){ const out=[]; while (nk.bi<nkBlog.length && (until==null || nkBlog[nk.bi].d>=until.slice(0,10))) out.push(nkBlog[nk.bi++]); return out; }
+  function nkShow(){
+    $("nikkiList").innerHTML = nk.items.length ? nk.items.map(nkRow).join("") : '<p class="muted pad">まだ、日記はありません。</p>';
+    $("topNikki").innerHTML = nk.items.length ? nk.items.slice(0,3).map(p => '<a class="mini" href="'+esc(nkHref(p))+'"><span class="mini-d">'+esc(p.d.slice(5,10).replace("-","/"))+'</span><span>'+esc(nkTitle(p).length>34 ? nkTitle(p).slice(0,34)+"…" : nkTitle(p))+'</span></a>').join("") : '<p class="muted pad" style="font-size:.84rem">いまは読み込めませんでした。</p>';
+    $("nikkiMore").hidden = nk.pages!==null && nk.page>=nk.pages && nk.bi>=nkBlog.length;
+    $("nikkiMore").disabled = nk.busy;
+  }
+  function nkNext(){
+    if (nk.busy) return;
+    if (nk.pages!==null && nk.page>=nk.pages){ nk.items.push(...nkFlush(null)); nkShow(); return; }
+    nk.busy = true; nkShow();
+    fetch("/blog/kiroku/feed/"+(nk.page+1)+".json").then(r => r.json()).then(list => {
+      nk.page++; list.forEach(it => { nk.items.push(...nkFlush(it.d), it); });
+    }).catch(() => { nk.items.push(...nkFlush(null)); nk.pages = nk.page; }).then(() => { nk.busy=false; nkShow(); });
+  }
+  function nkStart(){
+    if (nk.started) return; nk.started = true;
+    fetch("/blog/kiroku/feed/info.json").then(r => r.json()).then(i => { nk.pages = i.pages; nkNext(); })
+      .catch(() => { nk.pages = 0; nk.items = nkFlush(null); nkShow(); });
+  }
+  $("nikkiMore").addEventListener("click", nkNext);
+  let nkReq = 0;
+  function renderNikki(path){
+    const box = $("nikkiDetail"), my = ++nkReq;
+    if (!/^\/blog\/[\w\/.-]*$/.test(path)){ box.innerHTML = '<p class="muted pad">この記事は見つかりませんでした。</p>'; return; }
+    const site = "https://nakatokojuku.jp"+path;
+    box.innerHTML = '<p class="muted pad">読み込んでいます…</p>';
+    fetch(path).then(r => { if(!r.ok) throw 0; return r.text(); }).then(html => {
+      if (my!==nkReq) return;
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const base = location.origin+path;
+      const h1 = doc.querySelector(".page-head h1, h1");
+      const time = doc.querySelector(".kp-meta time, time");
+      const src = doc.querySelector(".kp-meta .src");
+      const body = doc.querySelector("section.kp") || doc.querySelector("article") || doc.querySelector("main");
+      if (!body) throw 0;
+      body.querySelectorAll("script,style,.kp-meta,.kp-share,.kp-pn,nav,form,iframe").forEach(n => n.remove());
+      body.querySelectorAll("[src]").forEach(n => n.setAttribute("src", new URL(n.getAttribute("src"), base).href));
+      body.querySelectorAll("a[href]").forEach(a => {
+        const u = new URL(a.getAttribute("href"), base);
+        if (u.origin===location.origin && /^\/blog\//.test(u.pathname) && !/\.(jpe?g|png|gif|webp)$/i.test(u.pathname)){ a.setAttribute("href", "#nikki"+u.pathname); a.removeAttribute("target"); }
+        else { a.setAttribute("href", u.origin===location.origin ? "https://nakatokojuku.jp"+u.pathname+u.hash : u.href); a.setAttribute("target","_blank"); a.setAttribute("rel","noopener"); }
+      });
+      body.querySelectorAll("img").forEach(i => { i.setAttribute("loading","lazy"); i.removeAttribute("width"); i.removeAttribute("height"); });
+      const pn = [...doc.querySelectorAll(".kp-pn a:not(.mid)")].map(a => ({u:new URL(a.getAttribute("href"), base).pathname, t:a.textContent.replace(/^←\s*|\s*→$/g,"").trim(), nx:/→\s*$/.test(a.textContent)}));
+      const prev = pn.find(x => !x.nx), next = pn.find(x => x.nx);
+      box.innerHTML = '<div class="dt-head"><div class="dt-yomi" style="margin:0 0 6px">中常日記'+(src?' ・ '+esc(src.textContent):'')+'</div><div class="dt-kou" style="font-size:1.12rem;line-height:1.15;letter-spacing:.04em">'+esc(h1 ? h1.textContent : "中常日記")+'</div>'+
+        (time ? '<div class="dt-yomi">'+esc(time.getAttribute("datetime") ? nkWhen(time.getAttribute("datetime")) : time.textContent)+'</div>' : '')+'</div>'+
+        '<div class="nk-art">'+body.innerHTML+'</div>'+
+        '<p style="padding:0 20px 10px"><a class="btn ghost" href="'+esc(site)+'" target="_blank" rel="noopener">サイトで開く・共有する</a></p>'+
+        ((prev||next) ? '<div class="nk-pn">'+(prev ? '<a href="#nikki'+esc(prev.u)+'"><small>‹ 前の日</small>'+esc(prev.t)+'</a>' : '')+(next ? '<a class="nx" href="#nikki'+esc(next.u)+'"><small>次の日 ›</small>'+esc(next.t)+'</a>' : '')+'</div>' : '');
+    }).catch(() => {
+      if (my!==nkReq) return;
+      box.innerHTML = '<p class="muted pad">いまは読み込めませんでした（圏外のときは、前に開いた記事だけ読めます）。</p><p class="pad"><a class="btn ghost" href="'+esc(site)+'" target="_blank" rel="noopener">サイトで開く</a></p>';
+    });
+  }
+  nkStart();
+
+  /* ── 画面の切り替え（#top #hitokoto #hitokoto/12 #tayori #tayori/0 #nikki #nikki/blog/… #kaisai #menu #access #howto #privacy） ── */
+  const views = ["top","hitokoto","hitokotoDetail","tayori","tayoriDetail","nikki","nikkiDetail","kaisai","menu","access","howto","privacy"];
   function route(){
-    const h = (location.hash||"#top").slice(1).split("/"); let v = h[0]||"top";
+    const raw = (location.hash||"#top").slice(1);
+    const h = raw.split("/"); let v = h[0]||"top";
+    if (v==="nikki" && h.length>1 && h[1]!==""){ renderNikki(decodeURI(raw.slice(5))); v="nikkiDetail"; }
     if (v==="hitokoto" && h[1]!==undefined){ renderHitokoto(+h[1]); v="hitokotoDetail"; }
     if (v==="tayori" && h[1]!==undefined){ renderTayori(+h[1]); v="tayoriDetail"; }
     if (v==="tayori" || v==="tayoriDetail") markTayoriSeen();
     if (!views.includes(v)) v="top";
     views.forEach(id => { const el=$("v-"+id); if(el) el.hidden = (id!==v); });
-    const tab = {top:"top",hitokoto:"hitokoto",hitokotoDetail:"hitokoto",tayori:"tayori",tayoriDetail:"tayori",kaisai:"top"}[v] || "menu";
+    const tab = {top:"top",hitokoto:"hitokoto",hitokotoDetail:"hitokoto",tayori:"tayori",tayoriDetail:"tayori",kaisai:"top",nikki:"top",nikkiDetail:"top"}[v] || "menu";
     document.querySelectorAll(".tab").forEach(a => a.classList.toggle("on", a.dataset.tab===tab));
     window.scrollTo(0,0);
   }

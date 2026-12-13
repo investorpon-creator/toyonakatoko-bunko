@@ -1,15 +1,15 @@
 /* 中常塾アプリのサービスワーカー
-   ・画面の骨組みと中身（kotoba.js・tayori.js・kaidan.js・events.js）は、入れたときに端末へ置く。
+   ・画面の骨組みと中身（kotoba.js・tayori.js・kaidan.js・events.js・中常日記の一覧の初めの頁）は、入れたときに端末へ置く。
    ・開くたびにネットを先に見て（ブラウザの控えも確かめ直す）、読めたら端末の控えを新しくする。
    ・圏外なら、最後に読めた控えを出す。画面（ページ）の控えが無いときだけ /app/ を出す。
    版を上げるとき：この sw.js を書き換えたら下の VER を一つ進める（v4 → v5）。
    中身のファイル（events.js など）を直すだけなら、版を上げなくても次に開いたときに新しくなる。 */
-const VER = "nakatoko-app-v4";
+const VER = "nakatoko-app-v5";
 const PRE = "nakatoko-app-";
 const SHELL = [
   "/app/", "/app/app.js", "/app/manifest.webmanifest",
   "/app/icons/icon-192.png", "/app/icons/icon-512.png", "/app/icons/icon-maskable-512.png", "/app/icons/apple-touch-icon.png",
-  "/kotoba.js", "/tayori.js", "/bunko/kaidan/kaidan.js", "/events.js", "/favicon.svg"
+  "/kotoba.js", "/tayori.js", "/bunko/kaidan/kaidan.js", "/events.js", "/blog/blog.js", "/blog/kiroku/feed/info.json", "/blog/kiroku/feed/1.json", "/favicon.svg"
 ];
 
 self.addEventListener("install", e => {
