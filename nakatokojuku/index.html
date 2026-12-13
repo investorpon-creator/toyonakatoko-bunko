@@ -98,6 +98,9 @@
     font-size:clamp(2rem,5vw,3.2rem);
     letter-spacing:.2em;font-weight:600;line-height:1.2;
   }
+  /* 見出しのカギ括弧は字の並びの外へぶら下げ、中の字を四角くまとめる（2026-12-13） */
+  .page-header h1 .kakko-hiraki{margin-left:-1em;}
+  .page-header h1 .kakko-toji{margin-right:-1em;}
   .page-header .sub{
     font-size:.82rem;letter-spacing:.22em;color:var(--muted);
     margin-top:.6rem;
@@ -531,7 +534,7 @@
     <div class="header-photo-wrap">
       <div>
         <div class="kicker">神 宮 の <ruby>艮<rt>うしとら</rt></ruby> 、 岡 崎 か ら 日 本 の 中 心 を 守 る</div>
-        <h1>『日本人の永遠なる中心を思い出す』中常塾</h1>
+        <h1><span class="kakko-hiraki">『</span>日本人の永遠なる中心を思い出す<span class="kakko-toji">』</span></h1>
         <div class="sub">なかとこじゅく　塾主：松浦茂樹　令和八年五月二十五日 開塾</div>
         <p class="lead">
           神代は、遠い昔ではありません。今日の、あなたの一日のただ中に在ります。
