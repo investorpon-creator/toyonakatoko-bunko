@@ -99,7 +99,7 @@
   .photo-frame img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:0 16px 48px -24px rgba(40,28,12,.5);}
   .photo-cap{margin-top:.8rem;text-align:center;font-size:.72rem;letter-spacing:.2em;color:var(--muted);}
   /* 見出しの書体＝トップと揃える（2026-09-17） */
-  h2{font-family:'Zen Kurenaido','Shippori Mincho',serif!important;font-weight:400!important;}
+  h2{font-family:'Zen Antique Soft','Shippori Mincho',serif!important;font-weight:400!important;}
 
   .kp-monthnav{display:flex;justify-content:space-between;gap:.6rem;font-size:.82rem;letter-spacing:.1em;margin:0 0 1.6rem;white-space:nowrap;}
   @media(max-width:640px){.kp-monthnav{font-size:.72rem;letter-spacing:.04em;}}
