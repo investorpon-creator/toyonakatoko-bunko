@@ -108,7 +108,8 @@ body{
 }
 .hero-h1{
   font-size:clamp(2.8rem,7vw,5.2rem);
-  letter-spacing:.14em;font-weight:600;line-height:1;
+  letter-spacing:.14em;font-weight:600;line-height:1.12;
+  word-break:keep-all;  /* 文節の切れ目（<wbr>）以外では折り返さない */
   color:#f5edd8;
   margin-bottom:1.8rem;
 }
@@ -718,7 +719,7 @@ footer .copy{margin-top:1.2rem;font-size:.62rem;letter-spacing:.22em;color:#7d6f
 <section class="hero">
   <div class="hero-inner">
     <p class="hero-kicker">岡崎城 二の丸能楽堂 ── 少人数制 講義・お稽古</p>
-    <h1 class="hero-h1"><span class="hb">能舞台であなたの中の日本、</span><span class="hb"><em>肚</em>が目覚める。</span></h1>
+    <h1 class="hero-h1"><span class="hb">能舞台で</span><span class="hb">あなたの<wbr>中の日本、</span><span class="hb"><em>肚</em>が<wbr>目覚める。</span></h1>
     <p class="hero-quote">── 鏡板の松の前に立つ、その一日</p>
     <p class="hero-lead">
       呼吸を整え、丹田で軸を感じ、摺り足で場を歩きます。
