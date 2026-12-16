@@ -107,6 +107,19 @@
   .hero-vtitle.on-paper::before{display:none;}
   .hero-vtitle.on-paper .inkchar,.hero-vtitle.on-paper .hero-vshijuku{color:#1d2026;-webkit-text-fill-color:#1d2026;-webkit-text-stroke:0;text-shadow:none;}
   .hero-vtitle.on-paper .hero-vromaji{color:#1d2026;-webkit-text-fill-color:#1d2026;text-shadow:none;font-size:.24em;right:-2.41em;top:6.6em;letter-spacing:.25em;}
+  /* 題字＝塾主の書「私塾／中常塾」＋読みがな（2026-12-16・名刺33と同じ比）。書は assets/daiji/shijuku_nakatokojuku_sho.png（825×1789） */
+  .hero-vtitle.sho2{width:1.706em;height:3.7em;line-height:0;}
+  /* 台紙の右の余白＝左と同じ .11em（しじゅくの右端 1.937em から）。台紙の右端の画面からの距離は従来どおり */
+  .hero-vtitle.sho2 .hero-paper{bottom:-.32em;right:-.341em;}
+  .hero-vtitle.on-paper.sho2{right:calc(clamp(1.4rem,6vw,5rem) + .341em);}
+  .hero-vtitle .sho2-ink{position:absolute;inset:0;background:url("/assets/daiji/shijuku_nakatokojuku_sho.png") center top/contain no-repeat;}
+  .hero-vtitle .sho2-yomi,.hero-vtitle .sho2-yomi>span{white-space:nowrap !important;text-wrap:nowrap !important;}
+  .hero-vtitle .sho2-yomi{position:absolute;writing-mode:vertical-rl;line-height:1;font-weight:600;color:#3d3426;-webkit-text-fill-color:#3d3426;text-shadow:none;}
+  /* 外の span で位置（題字の em）、内の span で字の大きさ */
+  .hero-vtitle .sho2-shi{left:1.739em;top:.292em;}
+  .hero-vtitle .sho2-shi>span{display:block;font-size:.198em;letter-spacing:.55em;}
+  .hero-vtitle .sho2-naka{left:1.223em;top:1.975em;}
+  .hero-vtitle .sho2-naka>span{display:block;font-size:.218em;letter-spacing:.25em;}
   .hero-vtitle .shochar .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
   .hero-vtitle .inkchar{font-weight:700;color:#0b0907;-webkit-text-fill-color:#0b0907;-webkit-text-stroke:.04em #e8b52c;paint-order:stroke fill;text-shadow:0 3px 14px rgba(0,0,0,.6);}
   .hero-vtitle::before{content:"";position:absolute;left:-.76em;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(201,176,114,.7) 18%,rgba(201,176,114,.7) 82%,transparent);}
@@ -309,6 +322,8 @@
     .hero-stage{min-height:clamp(400px,62vh,560px);}
     .hero-vtitle{font-size:clamp(3rem,15vw,5.4rem);top:1.6rem;right:calc(1.4rem + .74em);}
     .hero-vtitle.on-paper{font-size:clamp(2.1rem,9.6vw,3.6rem);right:calc(1rem + .85em);top:1.4rem;}
+    /* スマホでは題字全体（書・読みがな・台紙）を従来の3割増しに（2026-12-16） */
+    .hero-vtitle.on-paper.sho2{font-size:clamp(2.73rem,12.48vw,4.68rem);right:calc(1rem + .341em);}
     .kyo-stage{gap:1rem;}
   }
   @media (max-width:640px){
@@ -348,9 +363,10 @@
     <div class="bg"></div>
     <div class="scrim"></div>
 
-    <div class="hero-vtitle on-paper">
-      <span class="hero-paper" aria-hidden="true"></span><span class="hero-vshijuku">私塾</span><span class="hero-vromaji">なかとこじゅく</span>
-      <span class="shochar" role="img" aria-label="中常"><span class="sho-ink"></span><span class="sr">中常</span></span><span class="inkchar">塾</span>
+    <div class="hero-vtitle on-paper sho2">
+      <span class="hero-paper" aria-hidden="true"></span>
+      <span class="sho2-ink" role="img" aria-label="私塾（しじゅく） 中常塾（なかとこじゅく）"></span>
+      <span class="sho2-yomi sho2-shi" aria-hidden="true"><span>しじゅく</span></span><span class="sho2-yomi sho2-naka" aria-hidden="true"><span>なかとこじゅく</span></span>
     </div>
 
     <div class="wrap-wide">
