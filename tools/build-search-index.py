@@ -229,7 +229,10 @@ def index_events():
             body += "　会場：" + fields["v"]
         if fields.get("addr"):
             body += "（" + fields["addr"] + "）"
-        out.append({"t": "開催予定", "u": "/taiken/", "h": jdate(fields["d"]),
+        h = jdate(fields["d"])
+        if fields.get("when") == "month":  # 月ごとのお休み：日付を出さない
+            h = h[:h.index("月") + 1]
+        out.append({"t": "開催予定", "u": "/taiken/", "h": h,
                     "b": body, "d": fields["d"], "k": "event"})
     return out
 

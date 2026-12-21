@@ -4,6 +4,7 @@
      岡崎城の回 → {d:"2027-04-19", t:"講義お稽古", url:OKAZAKI_URL, apply:OKAZAKI_APPLY}
      伊勢の回   → {d:"2027-04-01", t:"講義お稽古（伊勢）", url:ISE_URL, v:ISE_V, addr:ISE_ADDR, apply:ISE_APPLY}
    休みの回は cancel:"理由" を足す（日程表に「休講」と出る。次回の案内・申込ボタンには出さない）。
+   月ごとのお休みで日付を出さないときは when:"month" も足す（日程表に「2027年1月」とだけ出る）。
    会場が二の丸能楽堂でない回は v:"会場名", addr:"住所" を足す（アプリの「次回開催」に出る。無ければ能楽堂と出る）
    apply＝その日の申込先（MOSHのサービスごと）。時間を変えたら下の OKAZAKI_APPLY / ISE_APPLY を直す。 */
 var OKAZAKI_URL = "https://mosh.jp/nakatokojuku/articles/66137";
@@ -26,7 +27,7 @@ window.NAKATOKO_EVENTS = [
   {d:"2026-11-16", t:"講義お稽古", url:OKAZAKI_URL, apply:OKAZAKI_APPLY},
   {d:"2026-12-01", t:"講義お稽古（伊勢）", url:ISE_URL, v:ISE_V, addr:ISE_ADDR, apply:ISE_APPLY},
   {d:"2026-12-21", t:"講義お稽古", url:OKAZAKI_URL, apply:OKAZAKI_APPLY},
-  {d:"2027-01-15", t:"講義お稽古（伊勢）", v:ISE_V, addr:ISE_ADDR, cancel:"お正月のため、1月の伊勢の回はお休みします"},
+  {d:"2027-01-15", when:"month", t:"講義お稽古（伊勢）", v:ISE_V, addr:ISE_ADDR, cancel:"お正月のため、1月の伊勢の回はお休みします"},
   {d:"2027-01-25", t:"講義お稽古", url:OKAZAKI_URL, apply:OKAZAKI_APPLY},
   {d:"2027-02-01", t:"講義お稽古（伊勢）", v:ISE_V, addr:ISE_ADDR, cancel:"2月の伊勢の回はお休みします"},
   {d:"2027-02-22", t:"講義お稽古", url:OKAZAKI_URL, apply:OKAZAKI_APPLY},
@@ -86,7 +87,9 @@ window.nakatokoFmtDate = function(iso, withYear){
     if(!list.length){ el.innerHTML='<p class="nk-empty">次回の日程は、決まり次第ここに掲載します。</p>'; return; }
     var h = list.map(function(e){
       var v = e.v || "岡崎城 二の丸能楽堂";
-      var head = '<div class="nk-head"><span class="nk-d">'+esc(window.nakatokoFmtDate(e.d, e.d.slice(0,4)!==window.nakatokoToday().slice(0,4)))+'</span>'+
+      var withYear = e.d.slice(0,4)!==window.nakatokoToday().slice(0,4);
+      var when = e.when==="month" ? (withYear ? (+e.d.slice(0,4))+"年" : "")+(+e.d.slice(5,7))+"月" : window.nakatokoFmtDate(e.d, withYear);
+      var head = '<div class="nk-head"><span class="nk-d">'+esc(when)+'</span>'+
         (want==="all" ? '<span class="nk-v">'+esc(v)+'</span>' : '')+(e.cancel?'<span class="nk-tag">休講</span>':'')+'</div>';
       if(e.cancel) return '<div class="nk-row nk-off">'+head+'<p class="nk-why">'+esc(e.cancel)+'</p></div>';
       return '<div class="nk-row">'+head+'<div class="nk-btns">'+e.apply.map(function(a){
