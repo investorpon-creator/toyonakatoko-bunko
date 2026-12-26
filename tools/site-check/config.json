@@ -21,7 +21,7 @@
   "ignore_anchors": [
     {
       "page": "app/index.html",
-      "anchor": ["top", "hitokoto", "hitokoto/*", "tayori", "tayori/*", "kaisai", "menu", "access", "howto", "privacy"],
+      "anchor": ["top", "hitokoto", "hitokoto/*", "tayori", "tayori/*", "nikki", "nikki/*", "kaisai", "menu", "access", "howto", "privacy"],
       "理由": "アプリは #top・#tayori などのハッシュで画面を切り替える（app/app.js の route）。id は無くてよい"
     }
   ],

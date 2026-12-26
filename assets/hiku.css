@@ -1,0 +1,37 @@
+/* 飾りを引く（2026-12-26 塾主：サイトのAIっぽさをなくす）
+   模様・ぼかし・影・艶・動きを、この一枚で全頁から外す。戻すときは各頁の <link … hiku.css> を外すか、この中身を消す。
+   トップ（/index.html）だけは同じ手当てを頁の中に持つ。地図の印の影・記入欄の焦点の輪・写真の上の文字の影は、読むために要るので残す。 */
+:root:root{
+  --paper:#f6f1e6;
+  --wa-shippou:none; --wa-asanoha:none; --wa-seigaiha:none; --seigaiha:none;
+  --gold-leaf:linear-gradient(var(--gold,#9a7d3c),var(--gold,#9a7d3c));
+}
+body{background-image:none !important;}
+.topbar{background:var(--paper) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;}
+.topbar::after,footer::before{display:none !important;}
+.tab-bar{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;}
+footer{border-image:none !important;border-top:0 !important;}
+
+/* 印 */
+:root:root :is(.seal-mini,.f-seal,.seal,.mark,.part-seal){background:var(--vermilion,#a8362a) !important;box-shadow:none !important;border-radius:0 !important;}
+:root:root :is(.seal-mini,.f-seal,.seal,.mark,.part-seal)::after{display:none !important;}
+
+/* 写真・額 */
+.photo-frame img,.photo-fig img,.header-photo img,.wagi-photo img,.profile-photo img,.relic-frame,.relic-frame img,.image-frame,.image-frame img,
+.vol-cover img,.shimen img,figure.haka img,.ayumi-map,.map-frame,.volume:hover{box-shadow:none !important;filter:none !important;}
+
+/* 押す所・記帳欄 */
+.cta-btn,.loadmore,.kicho-submit,.kicho-form input,.retsu-form input,.retsu-form button{border-radius:0 !important;}
+.kicho-submit{background:var(--vermilion,#a8362a) !important;box-shadow:none !important;}
+.kicho-submit:hover{background:#8a2a20 !important;filter:none !important;}
+.kicho-card{background:var(--paper-card,#f8f2e6) !important;box-shadow:none !important;}
+.kicho-card::before{display:none !important;}
+
+/* 段の色むら・文字の艶・動き */
+.preface,.contact,.yt-section,.voices{background-image:none !important;}
+.section,.cta-section,.hero{background-image:none !important;}
+.hero::after{display:none !important;}
+.title-main{text-shadow:none !important;}
+.js .reveal{animation:none !important;}
+html.wa-anim .wa-rise,html.wa-anim .wa-rise.in{opacity:1 !important;transform:none !important;transition:none !important;}
+.volume:hover{transform:none !important;}

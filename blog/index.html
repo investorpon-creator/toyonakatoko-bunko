@@ -128,6 +128,7 @@
 </style>
 <script>if(location.search.indexOf('skipgc')>-1){try{localStorage.setItem('skipgc','t')}catch(e){}}</script>
 <script data-goatcounter="https://nakatokojuku.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/assets/hiku.css">
 </head>
 <body>
 
@@ -161,7 +162,7 @@
   <a class="post" href="/blog/kiroku/"><span class="pd">2011年から</span><span class="pt">Facebook と三つのブログに綴ってきたこと</span><span class="px">國靈ブログ・みはしらブログ・山田白魁塾ブログ、そして Facebook の投稿を、投稿した日付と時刻のまま、月ごとに並べています。</span></a>
   <div class="cta">
     <p>神代にふれる一節を、あなたのもとへ。</p>
-    <a class="cta-btn" href="/#tsunagaru">一節を受け取る ▸</a>
+    <a class="cta-btn" href="/#tsunagaru">一節を受け取る</a>
     <p class="cta-sub"><a href="/bunko/">▶ 豐中常文庫</a>　／　<a href="/tayori/">▶ たよりとお知らせ</a></p>
   </div>
 </article>
@@ -201,7 +202,7 @@
       (p.t?'<h3><a href="'+esc(p.url)+'">'+esc(p.t)+'</a></h3>':'')+
       (p.ph?'<a class="eph" href="'+esc(p.url)+'"><img src="'+esc(p.ph)+'" alt="" loading="lazy"></a>':'')+
       (p.ex?'<p class="ex">'+esc(p.ex)+'</p>':'')+
-      '<a class="more" href="'+esc(p.url)+'">続きを読む ▸</a>'+(p.v?'<span class="vid">動画あり</span>':'')+'</div>';
+      '<a class="more" href="'+esc(p.url)+'">続きを読む</a>'+(p.v?'<span class="vid">動画あり</span>':'')+'</div>';
   }
   var box=document.getElementById("posts"), btn=document.getElementById("more");
   var tags=[]; blog.forEach(function(p){if(p.tag&&tags.indexOf(p.tag)<0)tags.push(p.tag);});
