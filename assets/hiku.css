@@ -35,3 +35,5 @@ footer{border-image:none !important;border-top:0 !important;}
 .js .reveal{animation:none !important;}
 html.wa-anim .wa-rise,html.wa-anim .wa-rise.in{opacity:1 !important;transform:none !important;transition:none !important;}
 .volume:hover{transform:none !important;}
+/* 先頭に置く声は横いっぱい（長い声を隣の短い声と並べない） */
+.voice-first{grid-column:1/-1;}
