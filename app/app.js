@@ -77,7 +77,7 @@ const TAYORI = [{d:"2026-05-25",t:"中常塾を開塾しました"}];
   $("tayoriList").innerHTML = list.length ? list.map((t,i) => '<a class="row" href="#tayori/'+i+'"><span class="row-t">'+newMark(t)+esc(t.t.length>40 ? t.t.slice(0,40)+"…" : t.t)+'</span><span class="row-d">'+esc(fmtISO(t.d))+'</span></a>').join("") : '<p class="muted pad">まだ、たよりはありません。</p>';
   function renderTayori(i){
     const t = list[i]; if(!t){ $("tayoriDetail").innerHTML=""; return; }
-    $("tayoriDetail").innerHTML = '<div class="dt-head"><div class="dt-kou" style="font-size:1rem">中常だより</div><div class="dt-yomi">'+esc(fmtISO(t.d))+'</div></div><div class="dt-body"><p class="hitokoto" style="margin-top:12px">'+esc(t.t)+'</p>'+(t.url ? '<p style="padding:6px 0 12px"><a class="btn" href="'+esc(abs(t.url))+'" target="_blank" rel="noopener">読む</a></p>' : '')+'</div>';
+    $("tayoriDetail").innerHTML = '<div class="dt-head"><div class="dt-kou" style="font-size:1rem">たよりとお知らせ</div><div class="dt-yomi">'+esc(fmtISO(t.d))+'</div></div><div class="dt-body"><p class="hitokoto" style="margin-top:12px">'+esc(t.t)+'</p>'+(t.url ? '<p style="padding:6px 0 12px"><a class="btn" href="'+esc(abs(t.url))+'" target="_blank" rel="noopener">読む</a></p>' : '')+'</div>';
   }
   $("topTayori").innerHTML = list.slice(0,3).map((t,i) => '<a class="mini" href="#tayori/'+i+'"><span class="mini-d">'+esc(t.d.slice(5).replace("-","/"))+'</span><span>'+newMark(t)+esc(t.t.length>34 ? t.t.slice(0,34)+"…" : t.t)+'</span></a>').join("");
   const tayoriTab = document.querySelector('.tab[data-tab="tayori"]');

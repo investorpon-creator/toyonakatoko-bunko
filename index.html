@@ -335,6 +335,28 @@
     /* 狭い画面では文字が写真の人物に重なるため、下からの影を高くまで伸ばして読めるようにする */
     .noh::after{background:linear-gradient(to top,rgba(24,17,11,.9) 0%,rgba(24,17,11,.66) 52%,rgba(24,17,11,.18) 82%,transparent 100%);}
   }
+
+  /* ── 飾りを引く（2026-12-26 塾主：AIっぽさをなくす）。戻すときはここから下を消す ── */
+  :root{--paper:#f6f1e6;}
+  body{background-image:none;}
+  .topbar{background:var(--paper);backdrop-filter:none;}
+  .seal,footer .f-seal{background:var(--vermilion);box-shadow:none;border-radius:0;}
+  .seal::after{display:none;}
+  .btn-vermilion,.tg-submit{background:var(--vermilion);box-shadow:none;border-radius:0;}
+  .btn-vermilion:hover,.tg-submit:hover{background:var(--vermilion-deep);filter:none;transform:none;}
+  .btn-ink:hover{filter:none;background:var(--ink);}
+  .tg-form input,.tg-line-btn{border-radius:0;}
+  .hero-vtitle .hero-paper{box-shadow:none;}
+  .hero-stage .bg{filter:none;transform:none;}
+  .ph img,.noh img{filter:none;}
+  /* 声：札は元のまま。字は全員、一番上の声と同じ書体・大きさ・色に（2026-12-26塾主） */
+  .voice-text{font-size:clamp(1.18rem,2.1vw,1.5rem);line-height:1.29;letter-spacing:.07em;color:var(--ink);}
+  .voice-attr{margin-top:1.3rem;font-size:.74rem;letter-spacing:.18em;}
+  .voice-stream li{padding:clamp(1.4rem,3vw,2rem) clamp(1.4rem,3vw,2.2rem);}
+  .voice-feature{align-items:start;}
+  @media (min-width:861px){.voice-feature .ph{position:sticky;top:90px;}}
+  footer{background:var(--ink);border-top:0;}
+  footer::before{display:none;}
 </style>
 <script>if(location.search.indexOf('skipgc')>-1){try{localStorage.setItem('skipgc','t')}catch(e){}}</script>
 <script data-goatcounter="https://nakatokojuku.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -378,10 +400,10 @@
   <div class="hero-body">
     <div class="wrap-wide">
       <p class="hero-lead">
-        神代は、遠い昔ではありません。今日の、あなたの一日のただ中に在ります。中常塾は、度會神道の学びと「和儀®」のお稽古を通じて、その神代にふれ直す ── <span class="em">日本人のあなたの肚を再発見する場</span>です。<br>ここ岡崎は、神宮から見て丑寅（東北）にあたる地。出雲に発った一つの家の物語が、長い道のりの果てにこの地へ流れ着いた ── 塾主は、そう教えられてきました。その物語を負う者として、神武以前から続く神祇の道を、日々の稽古のなかに継いでいます。
+        神代は、遠い昔ではありません。今日の、あなたの一日のただ中に在ります。中常塾は、度會神道の学びと「和儀®」のお稽古を通じて、その神代にふれ直す、<span class="em">日本人のあなたの肚を再発見する場</span>です。<br>ここ岡崎は、神宮から見て丑寅（東北）にあたる地。出雲に発った一つの家の物語が、長い道のりの果てにこの地へ流れ着いた。塾主は、そう教えられてきました。その物語を負う者として、神武以前から続く神祇の道を、日々の稽古のなかに継いでいます。
       </p>
 
-      <div class="hero-cta-block reveal">
+      <div class="hero-cta-block">
         <p class="hero-promise">
           その神代にふれる小さな一節を、<span class="em">あなたのもとへ</span>お届けします。受け取るほどに、ざわつく日々の真ん中に、一本の芯が通っていきます。
         </p>
@@ -390,14 +412,14 @@
           <li>神代の物語の連なりの中に、あなたの居場所ができます</li>
           <li>奉納・祭典・お稽古の声が、いちばん早くあなたに届きます</li>
         </ul>
-        <a class="btn-vermilion" href="#tsunagaru">肚に一節を受け取る　▸</a>
+        <a class="btn-vermilion" href="#tsunagaru">肚に一節を受け取る</a>
         <p class="hero-cta-note">折々のことばと、奉納・お稽古のご案内が届きます。いつでも、そっと離れられます。</p>
       </div>
     </div>
   </div>
 </header>
 
-<section class="kyo reveal" id="kyou">
+<section class="kyo" id="kyou">
   <div class="kyo-stage">
     <div class="kyo-head">
       <h2>今日の中常</h2>
@@ -412,21 +434,21 @@
     <div class="kyo-sub">
       <div class="tdy-koyomi"><div class="tdy-cap">今日の暦</div><div id="tdyKoyomi"></div></div>
       <div class="tdy-hitokoto"><div class="tdy-cap">塾主の一言</div><div id="tdyHitokoto"></div></div>
-      <div class="tdy-tayori"><div class="tdy-cap">新着のたより・お知らせ</div><ul id="tdyTayori"></ul><a class="tdy-more" href="/tayori/">これまでのたよりを読む ▸</a></div>
+      <div class="tdy-tayori"><div class="tdy-cap">新着のたより・お知らせ</div><ul id="tdyTayori"></ul><a class="tdy-more" href="/tayori/">これまでのたよりを読む</a></div>
     </div>
-    <p class="tdy-app"><a href="/app/">お手元でも ── 中常塾アプリ（ホーム画面に追加して、今日の一節・たより・次回開催をひらく） ▸</a></p>
+    <p class="tdy-app"><a href="/app/">中常塾アプリをお手元に（ホーム画面に追加して、今日の一節・たより・次回開催をひらく）</a></p>
   </div>
 </section>
 
-<div class="tsunagaru reveal" id="tsunagaru">
+<div class="tsunagaru" id="tsunagaru">
   <div class="wrap-wide tg-grid">
     <figure class="ph tg-photo"><img src="/goshinshu/photo_asama_sunrise.jpg" alt="朝熊山の山頂で迎える夜明け。岩場に置いた法螺貝の向こうに朝日が昇る" width="750" height="1000" loading="lazy" decoding="async"></figure>
     <div>
-      <p class="tg-lead">神代にふれる一節を ── <span class="em">「中常だより」</span>をお届けします。</p>
+      <p class="tg-lead">神代にふれる一節を、<span class="em">メールで</span>お届けします。</p>
       <p class="tg-sub">受け取るほどに、日々の真ん中に一本の芯が通っていきます。いつでも、そっと離れられます。</p>
       <div class="tg-card">
         <div id="tg-formwrap">
-          <div class="tg-cap">御芳名を記す ── おたよりで受け取る</div>
+          <div class="tg-cap">御芳名を記して、メールで受け取る</div>
           <form class="tg-form" id="tg-form" method="POST" target="tg-sink" action="https://docs.google.com/forms/d/e/1FAIpQLScS4IU0BgWbMl9LWngXLoZl7EM59iC5ligGY7sY1jAXpiALoA/formResponse">
             <div>
               <label for="tg-name">御芳名</label>
@@ -438,13 +460,13 @@
             </div>
             <input type="hidden" name="fvv" value="1">
             <input type="hidden" name="pageHistory" value="0">
-            <button class="tg-submit" type="submit">中常だよりを受け取る　▸</button>
+            <button class="tg-submit" type="submit">一節を受け取る</button>
           </form>
-          <p class="tg-note">折々のことばと、奉納・お稽古のご案内をお送りします。お名前は、中常だよりの呼びかけにのみ用います。</p>
+          <p class="tg-note">折々のことばと、奉納・お稽古のご案内をお送りします。お名前は、メールでの呼びかけにのみ用います。</p>
         </div>
         <div id="tg-thanks" style="display:none;text-align:center;padding:.4rem 0 .2rem;">
           <p style="font-size:1.06rem;line-height:1.2;color:var(--ink);letter-spacing:.06em;margin:0 0 .6rem;">記帳、ありがとうございます。</p>
-          <p style="font-size:.9rem;line-height:1.2;color:var(--ink-soft);letter-spacing:.05em;margin:0;">はじめの一節が、あなたのもとへ届きます。もしよろしければ、そっと手元へ ── 下のLINEでも繋がっておけます。</p>
+          <p style="font-size:.9rem;line-height:1.2;color:var(--ink-soft);letter-spacing:.05em;margin:0;">はじめの一節が、あなたのもとへ届きます。もしよろしければ、下のLINEでも繋がっておけます。</p>
         </div>
         <iframe name="tg-sink" title="送信" style="display:none;" tabindex="-1" aria-hidden="true"></iframe>
         <div class="tg-line">
@@ -459,38 +481,38 @@
   </div>
 </div>
 
-<div class="ol reveal">
+<div class="ol">
   <div class="wrap-wide">
     <a class="ol-link" href="https://nakatokojuku.jp/yamatohime-online/">
       <span class="ph"><img src="https://nakatokojuku.jp/倭姫命世記/images/page_00.jpg" alt="出口延佳校合『倭姫命世記』寛文九年書写本" width="2000" height="1500" loading="lazy" decoding="async"></span>
       <span class="ol-text">
-        <span class="k">オンライン私塾 中常塾 ── 近日開講</span>
+        <span class="k">オンライン私塾 中常塾　近日開講</span>
         <span class="t">全国どこからでも、神代の物語を。</span>
-        <span class="b">倭姫命世記 オンライン講義 ── 御案内 ▸</span>
+        <span class="b">倭姫命世記 オンライン講義の御案内</span>
       </span>
     </a>
   </div>
 </div>
 
-<a class="noh reveal" href="https://nakatokojuku.jp/taiken/">
+<a class="noh" href="https://nakatokojuku.jp/taiken/">
   <img src="https://nakatokojuku.jp/taiken/photo_group.jpg" alt="岡崎城二の丸能楽堂の能舞台で、松の鏡板を背に、袴姿の塾主と参加者が並び立って和儀の稽古をする" width="1600" height="911" loading="lazy" decoding="async">
   <div class="noh-text">
     <div class="wrap-wide">
       <p class="k">中常塾 能楽堂プログラム</p>
       <p class="t">能舞台で、肚が目覚める。</p>
       <p id="nbNext">開催日程は詳細ページをご覧ください</p>
-      <span class="b">講義・お稽古 ── 詳細はこちら ▸</span>
+      <span class="b">講義・お稽古をくわしく見る</span>
     </div>
   </div>
 </a>
 
 <!-- 日程とお申し込み（/events.js が描く。会場ごと・受けたいものごとの申込ボタン、休講の回も表示） -->
-<div class="wrap-wide reveal" id="nittei" style="padding-top:clamp(2rem,5vw,3.2rem);">
-  <p class="cta-lead" style="margin-bottom:.8rem;">講義・お稽古の日程とお申し込み ── 岡崎城 二の丸能楽堂／伊勢 世木神社</p>
+<div class="wrap-wide" id="nittei" style="padding-top:clamp(2rem,5vw,3.2rem);">
+  <p class="cta-lead" style="margin-bottom:.8rem;">講義・お稽古の日程とお申し込み（岡崎城 二の丸能楽堂／伊勢 世木神社）</p>
   <div class="nk-sched" data-venue="all"></div>
 </div>
 
-<section class="tobira reveal" id="tobira">
+<section class="tobira" id="tobira">
   <div class="wrap-wide">
     <div class="tobira-intro">
       <h2>四つの扉</h2>
@@ -499,48 +521,49 @@
     <ol class="tobira-list">
       <li class="tb">
         <h3 class="tb-title">塾名「中常」の由来</h3>
-        <div class="tb-text"><p>伊勢外宮の神主・出口延佳が「中常ノ道ヲ神道トセル」と説いた言葉に由来します。今というこの一点が、そのまま永遠である ── その足場の名です。</p><p class="tb-links"><a href="https://nakatokojuku.jp/nakatokojuku/#yurai">由来を読む ▸</a><a href="/bunko/nakatoko-no-michi/">解説「中常」という名 ▸</a></p></div>
+        <div class="tb-text"><p>伊勢外宮の神主・出口延佳が「中常ノ道ヲ神道トセル」と説いた言葉に由来します。今というこの一点が、そのまま永遠である。その足場の名です。</p><p class="tb-links"><a href="https://nakatokojuku.jp/nakatokojuku/#yurai">由来を読む</a><a href="/bunko/nakatoko-no-michi/">解説「中常」という名</a></p></div>
         <figure class="ph"><img src="/nakatokojuku/photo_toyomiyazaki.jpg" alt="史蹟・舊豐宮崎文庫の石柱の前で、所蔵の典籍『中臣祓瑞穂鈔』を手にかざす" width="1000" height="750" loading="lazy" decoding="async"></figure>
       </li>
       <li class="tb">
         <h3 class="tb-title">塾主のルーツと伊雜宮</h3>
-        <div class="tb-text"><p>出雲族・登美氏から奥州安倍氏、松浦へ。伊雜宮の起こりに名の見える伊佐波登美神に連なる家の物語を、塾主は教えられてきました。</p><p class="tb-links"><a href="https://nakatokojuku.jp/nakatokojuku/#roots">物語を読む ▸</a><a href="/bunko/matsuura-abe/">教えられてきた話を史料と歩く ▸</a><a href="/bunko/ayumi-no-chizu/">あなたの神話の地図をひらく ▸</a></p></div>
+        <div class="tb-text"><p>出雲族・登美氏から奥州安倍氏、松浦へ。伊雜宮の起こりに名の見える伊佐波登美神に連なる家の物語を、塾主は教えられてきました。</p><p class="tb-links"><a href="https://nakatokojuku.jp/nakatokojuku/#roots">物語を読む</a><a href="/bunko/matsuura-abe/">教えられてきた話を史料と歩く</a><a href="/bunko/ayumi-no-chizu/">あなたの神話の地図をひらく</a></p></div>
         <figure class="ph"><img src="/nakatokojuku/photo_isawanomiya.jpg" alt="皇大神宮別宮 伊雜宮の社号標の前で、稲穂を手にした塾主と家族" width="1400" height="1050" loading="lazy" decoding="async"></figure>
       </li>
       <li class="tb">
-        <h3 class="tb-title">奉納事業 ── 懸税と御神酒</h3>
-        <div class="tb-text"><p>神嘗祭へ稲穂の束「懸税」を捧げ、御神酒を醸して奉る。二〇一四年から続く奉納と、祭典への奉仕の記録です。</p><p class="tb-links"><a href="https://nakatokojuku.jp/nakatokojuku/#hounou">奉納を読む ▸</a><a href="/bunko/okazaki-to-ise/">岡崎と伊勢 ── 懸税の物語 ▸</a><a href="/goshinshu/">御神酒三部作の記録 ▸</a></p></div>
+        <h3 class="tb-title">奉納事業　懸税と御神酒</h3>
+        <div class="tb-text"><p>神嘗祭へ稲穂の束「懸税」を捧げ、御神酒を醸して奉る。二〇一四年から続く奉納と、祭典への奉仕の記録です。</p><p class="tb-links"><a href="https://nakatokojuku.jp/nakatokojuku/#hounou">奉納を読む</a><a href="/bunko/okazaki-to-ise/">岡崎と伊勢、懸税の物語</a><a href="/goshinshu/">御神酒三部作の記録</a></p></div>
         <figure class="ph"><img src="/nakatokojuku/photo_hatsuhobiki.jpg" alt="神嘗祭の初穂曳き。白装束に鉢巻をしめ、懸税の稲穂を抱える" width="1000" height="1333" loading="lazy" decoding="async" style="object-position:center 40%;"></figure>
       </li>
       <li class="tb">
         <h3 class="tb-title">度會神道の学びと和儀</h3>
-        <div class="tb-text"><p>典籍を声に出して読む講義と、能楽・狂言の身体技法から生まれた「和儀」のお稽古。頭で分かったことを、身体で知る場です。</p><p class="tb-links"><a href="https://nakatokojuku.jp/nakatokojuku/#manabi">学びを読む ▸</a><a href="/bunko/watarai-shinto/">度會神道とは ▸</a><a href="/bunko/yamatohime/">倭姫命世記をやさしく ▸</a><a href="/shijuku/">私塾としてお届けしたいもの ▸</a></p></div>
+        <div class="tb-text"><p>典籍を声に出して読む講義と、能楽・狂言の身体技法から生まれた「和儀」のお稽古。頭で分かったことを、身体で知る場です。</p><p class="tb-links"><a href="https://nakatokojuku.jp/nakatokojuku/#manabi">学びを読む</a><a href="/bunko/watarai-shinto/">度會神道とは</a><a href="/bunko/yamatohime/">倭姫命世記をやさしく</a><a href="/shijuku/">私塾としてお届けしたいもの</a></p></div>
         <figure class="ph"><img src="/nakatokojuku/photo_wagi.jpg" alt="能舞台の松の鏡板の前で、和儀の稽古に座す塾主" width="1400" height="794" loading="lazy" decoding="async"></figure>
       </li>
     </ol>
   </div>
 </section>
 
-<div class="bunko-link reveal">
+<div class="bunko-link">
   <div class="wrap-wide bunko-grid">
     <figure class="ph"><img src="/nakatokojuku/photo_manuscript.jpg" alt="塾主所蔵『倭姫命世記』書写本の一頁。墨の楷書で本文が書き継がれている" width="900" height="1200" loading="lazy" decoding="async"></figure>
     <div class="bunko-text">
       <p>豐中常文庫は、中常塾が蔵する度會神道の典籍を電子の形に写し、広く現代の手に渡すために開いた文庫です。第一冊は、塾主所蔵の『<span class="em">倭姫命世記</span>』書写本（寛文九年・出口延佳校合）です。</p>
-      <a class="btn-ink" href="https://nakatokojuku.jp/bunko/">豐中常文庫を開く ▸</a>
+      <a class="btn-ink" href="https://nakatokojuku.jp/bunko/">豐中常文庫を開く</a>
     </div>
   </div>
 </div>
 
-<section class="voices reveal" id="koe">
+<section class="voices" id="koe">
   <div class="wrap-wide">
     <div class="voice-feature">
       <figure class="ph"><img src="/jikoshoukai/photo_warai.jpg" alt="能舞台での和儀の稽古。松の鏡板の前で、塾主と参加者が笑い合う" width="1600" height="916" loading="lazy" decoding="async"></figure>
       <div class="vf-body">
         <h2>参加者の声</h2>
-        <blockquote class="vf-quote"><p>和儀に少し触れただけでも心身が整ったような気がします。すり足の効果が早速出て、「そそそそっと歩いてきた」と言われました。少しおしとやかに見えたようで、嬉しかったです。</p><p class="vf-attr">和儀お稽古参加　50代女性（岡崎市）</p></blockquote>
+        <blockquote class="vf-quote"><p>【中常塾を継続する理由】<br><br>中常塾をマイペースですが継続的に受講させて頂いています。<br><br>霊学や古神道で言う霊魂心という考え方から見た時､この體は今世の借り物と言われていますが､この體を使って私は一体<br><br>「何のために生きているのか？」<br>「何のお役目を担っているのか？」<br><br>という疑問が出てきました。<br><br>そのためには世の中の常識や囚われに惑わされず､自然体で自分らしく生きる事が大切だとは頭では分かっていますが､実際は日々タスクをこなす事に追われてしまい自分を見失いがちです。<br><br>そんな私には､中常塾で度會神道の考え方を学び､和儀で実際に肚を感じる事で､心と體が整っていく感覚がとても心地良いのです。<br><br>ブレを治してまた私に戻る。<br>続ける事で自分の御柱を立てられたらと思います。<br><br>先人の想いや歴史を感じながら､能楽堂という非日常も味わいつつ､今世での自分のお役目に生きるため精進したいお稽古です。</p><p class="vf-attr">和儀お稽古 初級〜中級参加（継続受講）　50代女性（静岡県菊川市）</p></blockquote>
       </div>
     </div>
     <ul class="voice-stream">
+      <li><p class="voice-text">和儀に少し触れただけでも心身が整ったような気がします。すり足の効果が早速出て、「そそそそっと歩いてきた」と言われました。少しおしとやかに見えたようで、嬉しかったです。</p><span class="voice-attr">和儀お稽古参加　50代女性（岡崎市）</span></li>
       <li><p class="voice-text">永年心に引っかかっていた違和感がすっと溶けて、目から鱗でした。300年以上前に説いて下さっていたとは！開塾日に伺えて、光栄です。</p><span class="voice-attr">開塾日参加　50代女性（名古屋市）</span></li>
       <li><p class="voice-text">古来、文化、根源を学び、軸を知り、力の源を解りやすく体験しました。柔らかく教えて頂き、また体験出来た事、有難う御座いました。また参加させて頂きます。</p><span class="voice-attr">度會神道講義・和儀参加　50代男性（岐阜県岐阜市）</span></li>
       <li><p class="voice-text">私自身が永らく「誰とも共有できなかった大切な価値観」として心に秘めていた内容と同じことが書かれており、感動いたしました。神道、自分自身を信じてまっすぐ生きればよいのだ、と肚落ちいたしました。</p><span class="voice-attr">度會神道講義・和儀参加　50代女性（名古屋市）</span></li>
@@ -560,22 +583,21 @@
       <li><p class="voice-text">マナーに何か繋がるものがあればと教えていただき、参加させていただきました。そもそも、能舞台に立てるなんて思ってもなかった。こんな機会をいただけたことに感謝。松浦先生は島根県出雲のご出身で、同じ山陰地方の出身。それだけでも、勝手にご縁を感じた一日でした。</p><span class="voice-attr">度會神道講義・和儀参加　40代女性（愛知県豊田市）</span></li>
       <li><p class="voice-text">日本人なのに、自分の国のことを何も知らずにいたのだと気付かされました。能舞台に立つことなど、なかなかできない体験もさせていただきました。これは一回限りではなく、何度も何度も学ぶ価値がある講座だと思いますので、また受講を申し込みたいと思います。</p><span class="voice-attr">度會神道講義・和儀参加　40代女性（愛知県豊田市）</span></li>
       <li><p class="voice-text">度會神道には和儀の教えと同じことが書かれておりますので、和儀のお稽古が「身体を使っての実践」、度會神道がその「エビデンス」では、と思っております。「忘れてしまった大切なこと」を取り戻そうとしているわけですから、いつか皆様にも必要としていただけるのは間違いないと思います。</p><span class="voice-attr">度會神道講義・和儀参加（継続受講）　50代女性（名古屋市）</span></li>
-      <li><p class="voice-text">【中常塾を継続する理由】<br><br>中常塾をマイペースですが継続的に受講させて頂いています。<br><br>霊学や古神道で言う霊魂心という考え方から見た時､この體は今世の借り物と言われていますが､この體を使って私は一体<br><br>「何のために生きているのか？」<br>「何のお役目を担っているのか？」<br><br>という疑問が出てきました。<br><br>そのためには世の中の常識や囚われに惑わされず､自然体で自分らしく生きる事が大切だとは頭では分かっていますが､実際は日々タスクをこなす事に追われてしまい自分を見失いがちです。<br><br>そんな私には､中常塾で度曾神道の考え方を学び､和義で実際に肚を感じる事で､心と體が整っていく感覚がとても心地良いのです。<br><br>ブレを治してまた私に戻る。<br>続ける事で自分の御柱を立てられたらと思います。<br><br>先人の想いや歴史を感じながら､能楽堂という非日常も味わいつつ､今世での自分のお役目に生きるため精進したいお稽古です。</p><span class="voice-attr">和儀お稽古 初級〜中級参加（継続受講）　50代女性（静岡県菊川市）</span></li>
     </ul>
   </div>
 </section>
 
-<figure class="ph okihiki reveal"><img src="/goshinshu/photo_okihiki_group.jpg" alt="御木曳きの日、白装束の奉曳の仲間が奉曳車の前で両手を挙げて集う" width="1200" height="675" loading="lazy" decoding="async"></figure>
+<figure class="ph okihiki"><img src="/goshinshu/photo_okihiki_group.jpg" alt="御木曳きの日、白装束の奉曳の仲間が奉曳車の前で両手を挙げて集う" width="1200" height="675" loading="lazy" decoding="async"></figure>
 
-<div class="wrap-wide reveal">
+<div class="wrap-wide">
   <div class="cta-pair">
     <div>
-      <p class="cta-lead">ここまで読んでくださったあなたへ ── まずは、はじめの一節から。</p>
-      <a class="btn-vermilion" href="#tsunagaru">肚に一節を受け取る　▸</a>
+      <p class="cta-lead">ここまで読んでくださったあなたへ。まずは、はじめの一節から。</p>
+      <a class="btn-vermilion" href="#tsunagaru">肚に一節を受け取る</a>
     </div>
     <div>
       <p class="cta-lead">講義・お稽古への参加お申し込みは、以下よりどうぞ。</p>
-      <a class="btn-ink" href="https://mosh.jp/nakatokojuku/articles/66137" target="_blank" rel="noopener noreferrer">お申し込みはこちら ▸</a>
+      <a class="btn-ink" href="https://mosh.jp/nakatokojuku/articles/66137" target="_blank" rel="noopener noreferrer">お申し込みはこちら</a>
       <p class="cta-note">※ ボタンからは外部の申込ページ（MOSH）へ移ります。</p>
     </div>
   </div>
@@ -669,7 +691,7 @@
       {q:"A-8",h:"冬ごもりの虫が戸を開いて出てきます。閉じていた心の御戸を、今朝そっと開きましょう。開けば、世界と一つに繋がります。"},
       {q:"D-1",h:"桃の花がほころぶことを、古人は「笑う」と言いました。花が笑うように、人も笑む。黄金の國は、こうした小さな笑みの積み重ねです。"},
       {q:"A-9",h:"青虫が蝶になります。姿は変わっても、いのちは続いています。神代もまた、姿を変えながら、今このあなたの一日に在り続けています。"},
-      {q:"A-7",h:"雀が巣をかけ始めます。小さな鳥にも居場所が要ります。中常だよりを受け取るあなたにも、ここに居場所があります。神と人に隔てはありません。"},
+      {q:"A-7",h:"雀が巣をかけ始めます。小さな鳥にも居場所が要ります。この一節を受け取るあなたにも、ここに居場所があります。神と人に隔てはありません。"},
       {q:"B-1",h:"桜がひらきます。この花を、神代の人も同じように見上げました。麗しき国に居よう──その御心の続きに、今日のあなたが立っています。"},
       {q:"A-2",h:"遠くで春の雷が声をあげます。明らかな理の本源──天御中主の御働きは、天地のあらゆる声のうちに響いています。"},
       {q:"A-6",h:"燕が海を越えて帰ってきます。分かれていたものが、また一つに合わさる季節。遠く離れた縁者も、同じ空の下にいます。"},
@@ -819,9 +841,9 @@
     // 能楽堂プログラムの「次回は…」（/events.js・過ぎた日付は自動で消える）
     if(window.nakatokoUpcoming){
       const up = window.nakatokoUpcoming();
-      const note = window.NAKATOKO_EVENTS_NOTE ? " ── "+window.NAKATOKO_EVENTS_NOTE : "";
+      const note = window.NAKATOKO_EVENTS_NOTE ? "　"+window.NAKATOKO_EVENTS_NOTE : "";
       setHTML("nbNext", up.length
-        ? '次回は<b style="color:#fff;">'+window.nakatokoFmtDate(up[0].d)+(up[0].v?'　'+up[0].v:'')+'</b>'+(up.length>1?' ── 以降 '+up.slice(1,3).map(e=>window.nakatokoFmtDate(e.d)+(e.v?' '+e.v:'')).join('・'):note)
+        ? '次回は<b style="color:#fff;">'+window.nakatokoFmtDate(up[0].d)+(up[0].v?'　'+up[0].v:'')+'</b>'+(up.length>1?'　以降 '+up.slice(1,3).map(e=>window.nakatokoFmtDate(e.d)+(e.v?' '+e.v:'')).join('・'):note)
         : '次回の日程は、決まり次第ここに掲載します');
     }
   }
